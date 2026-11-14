@@ -54,6 +54,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
         ${USER_C_SOURCE_FILES}
         ${USER_CPP_SOURCE_FILES}
+        MYSELF/commuication/bmi088.h
+        MYSELF/commuication/vqf.c
 )
 
 # Add include paths

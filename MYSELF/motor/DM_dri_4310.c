@@ -1,11 +1,11 @@
 #include "DM_dri_4310.h"
 
 
-void DM_dri_enable(FDCAN_HandleTypeDef *hfdcan)
+void DM_dri_enable(FDCAN_HandleTypeDef *hfdcan, uint32_t myid)
 {
     MY_fdcan_send(hfdcan,
                   0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFC,
-                  0x101U);
+                  myid);
 }
 
 /**

@@ -69,7 +69,7 @@ typedef struct
 } VESC_DataTypeDef;
 
 /* vesc_data[bus][id] */
-extern VESC_DataTypeDef vesc_data[2][VESC_ID_MAX];
+extern VESC_DataTypeDef vesc_data[3][VESC_ID_MAX];
 
 void VESC_Init(void);
 void VESC_CAN_Transmit(FDCAN_HandleTypeDef *hfdcan,

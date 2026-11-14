@@ -1,7 +1,7 @@
 #include "vesc_dri.h"
 #include "MY_fdcan.h"
 
-VESC_DataTypeDef vesc_data[2][VESC_ID_MAX];
+VESC_DataTypeDef vesc_data[3][VESC_ID_MAX];
 
 void VESC_Init(void)
 {

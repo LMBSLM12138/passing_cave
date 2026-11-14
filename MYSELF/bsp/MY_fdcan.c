@@ -2,9 +2,9 @@
 #include "vesc_dri.h"
 #include <stddef.h>
 
-DJI_Feedback_t dji3508_fb[2][4];
-DJI_Feedback_t dji6020_fb[2][4];
-DM_Feedback_t  dm_fb[2];
+DJI_Feedback_t dji3508_fb[3][4];
+DJI_Feedback_t dji6020_fb[3][4];
+DM_Feedback_t dm_fb[3][DM_MOTOR_ID_MAX];
 
 //DM线性解码反馈
 static float DM_UintToFloat(uint32_t value, float min_value, float max_value, uint8_t bits)
@@ -83,7 +83,7 @@ static void VESC_Decode(FDCAN_HandleTypeDef *hfdcan,
     uint8_t command;
     VESC_DataTypeDef *v;
 
-    if ((hfdcan != &hfdcan1) && (hfdcan != &hfdcan2))
+    if ((hfdcan != &hfdcan1) && (hfdcan != &hfdcan2) && (hfdcan != &hfdcan3))
     {
         return;
     }
@@ -96,7 +96,7 @@ static void VESC_Decode(FDCAN_HandleTypeDef *hfdcan,
 
     id      = (uint8_t)(rx->Identifier & 0xFFU);
     command = (uint8_t)((rx->Identifier >> 8) & 0xFFU);
-    bus     = (hfdcan == &hfdcan1) ? CAN_BUS_1 : CAN_BUS_2;
+    bus = (hfdcan == &hfdcan1) ? CAN_BUS_1: (hfdcan == &hfdcan2) ? CAN_BUS_2:CAN_BUS_3;
 
     if (id >= VESC_ID_MAX)
     {
@@ -216,6 +216,7 @@ void MY_fdcan_init(void)
 {
     MY_fdcan_start_one(&hfdcan1, FDCAN1_IT0_IRQn);
     MY_fdcan_start_one(&hfdcan2, FDCAN2_IT0_IRQn);
+    MY_fdcan_start_one(&hfdcan3, FDCAN3_IT0_IRQn);
 }
 
 void MY_fdcan_send(FDCAN_HandleTypeDef *hfdcan,
@@ -261,12 +262,12 @@ static void CAN_HandleFrame(FDCAN_HandleTypeDef *hfdcan,
     uint8_t index;
     uint32_t id;
 
-    if ((hfdcan != &hfdcan1) && (hfdcan != &hfdcan2))
+    if ((hfdcan != &hfdcan1) && (hfdcan != &hfdcan2) && (hfdcan != &hfdcan3))
     {
         return;
     }
 
-    bus = (hfdcan == &hfdcan1) ? CAN_BUS_1 : CAN_BUS_2;
+    bus = (hfdcan == &hfdcan1) ? CAN_BUS_1:(hfdcan == &hfdcan2) ? CAN_BUS_2:CAN_BUS_3;
 
     if (rx->IdType == FDCAN_EXTENDED_ID)
     {
@@ -282,14 +283,18 @@ static void CAN_HandleFrame(FDCAN_HandleTypeDef *hfdcan,
 
     id = rx->Identifier;
 
-    if (id == ((bus == CAN_BUS_1) ? DM_CAN1_FEEDBACK_ID : DM_CAN2_FEEDBACK_ID))
+   if (id == ((bus == CAN_BUS_1) ? DM_CAN1_FEEDBACK_ID : DM_CAN2_FEEDBACK_ID))
     {
-        dm_fb[bus].bus = bus;
+    uint8_t motor_id = data[0] & 0x0FU;
+    if (motor_id >= DM_MOTOR_ID_MAX) {
+        return;
+    }
 
-        if (DM_DecodeFeedback(rx, data, &dm_fb[bus]) != 0U)
-        {
-            DM_Feedback_RxCallback(hfdcan, &dm_fb[bus]);
-        }
+    dm_fb[bus][motor_id].bus = bus;
+    if (DM_DecodeFeedback(rx, data, &dm_fb[bus][motor_id]) != 0U)
+    {
+        DM_Feedback_RxCallback(hfdcan, &dm_fb[bus][motor_id]);
+    }
         return;
     }
 

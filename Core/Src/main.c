@@ -113,21 +113,22 @@ int main(void)
   MX_TIM12_Init();
   MX_USB_DEVICE_Init();
   MX_TIM5_Init();
+  MX_TIM3_Init();
+  MX_FDCAN3_Init();
   /* USER CODE BEGIN 2 */
   MY_fdcan_init();
   SUBUS_init();
 	// laoda_music_Init();
   // DM_dri_enable(&hfdcan1);
   // DM_dri_enable(&hfdcan2);
-	// BMI088_Init();
-  // BMI088_CalibrateGyroBias(2000, 1);
+	BMI088_ALL_Init();
 	// uint32_t last_can_tick = 0U;
-  SYS_Timestamp_Init(&htim5);
-  HAL_TIM_Base_Start_IT(&htim5);
-  // main 初始化阶段：
-  USB_Init(My_USB_Rx_Handler);
-  // …… 当你的机器人业务就绪后：
-  init_finished = true;
+  // SYS_Timestamp_Init(&htim5);
+  // HAL_TIM_Base_Start_IT(&htim5);
+  // // main 初始化阶段：
+  // USB_Init(My_USB_Rx_Handler);
+  // // …… 当你的机器人业务就绪后：
+  // init_finished = true;
 
 
   /* USER CODE END 2 */
@@ -151,11 +152,11 @@ int main(void)
     // }
     // DJ_set_snail2305(&hfdcan1,CAN_SET_DUTY,0.2f,0x01);
     // DJ_set_snail2305(&hfdcan1,CAN_SET_DUTY,0.2f,0x01);
-		// BMI088_work();
+		BMI088_work();
     // DM_dri_po_and_sp(&hfdcan1, 0.0f, 2.0f, 0x101U);
     // DM_dri_po_and_sp(&hfdcan2, 0.0f, 2.0f, 0x101U);
     
-		// VOFA_SendPID(INS_angle_deg[0],INS_angle_deg[1],INS_angle_deg[2],0,0);
+		VOFA_SendPID(INS_angle_deg[0],INS_angle_deg[1],INS_angle_deg[2],0,0);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

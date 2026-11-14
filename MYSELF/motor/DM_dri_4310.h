@@ -14,11 +14,11 @@
 #define T_MAX   10.0f   /* 转矩量程 ±T_MAX  N·m    */
 
 
-void DM_dri_enable(FDCAN_HandleTypeDef *hfdcan);
+void DM_dri_enable(FDCAN_HandleTypeDef *hfdcan, uint32_t myid);
 
 void DM_dri_po_and_sp(FDCAN_HandleTypeDef *hfdcan,
                       float pos_rad,
                       float vel_rads,
                       uint32_t myid);
-
+void DM_dri_MIT_MODE(FDCAN_HandleTypeDef *hfdcan,float pos, float vel, float kp, float kd, float torque, uint32_t myid);
 #endif

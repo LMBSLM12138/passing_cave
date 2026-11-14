@@ -7,6 +7,9 @@
 /* DM feedback CAN IDs. */
 #define DM_CAN1_FEEDBACK_ID  0x001U
 #define DM_CAN2_FEEDBACK_ID  0x001U
+#define DM_CAN3_FEEDBACK_ID  0x001U
+
+#define DM_MOTOR_ID_MAX  16U          // data[0] 只有低 4 位，0~15
 
 /* DM-J4310 feedback mapping range. */
 #define DM_POS_MIN_RAD     (-12.5f)
@@ -18,6 +21,7 @@
 
 #define CAN_BUS_1  0U
 #define CAN_BUS_2  1U
+#define CAN_BUS_3  2U
 
 /* Common feedback for DJI 3508/6020. */
 typedef struct
@@ -51,9 +55,9 @@ typedef struct
     uint32_t timestamp_ms;
 } DM_Feedback_t;
 
-extern DJI_Feedback_t dji3508_fb[2][4];
-extern DJI_Feedback_t dji6020_fb[2][4];
-extern DM_Feedback_t  dm_fb[2];
+extern DJI_Feedback_t dji3508_fb[3][4];
+extern DJI_Feedback_t dji6020_fb[3][4];
+extern DM_Feedback_t dm_fb[3][DM_MOTOR_ID_MAX];
 
 void MY_fdcan_init(void);
 
