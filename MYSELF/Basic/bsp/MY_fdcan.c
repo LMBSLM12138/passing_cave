@@ -253,7 +253,7 @@ void MY_fdcan_send(FDCAN_HandleTypeDef *hfdcan,
 
     (void)HAL_FDCAN_AddMessageToTxFifoQ(hfdcan, &tx, data);
 }
-//最终can接收全处理函数
+
 static void CAN_HandleFrame(FDCAN_HandleTypeDef *hfdcan,
                             const FDCAN_RxHeaderTypeDef *rx,
                             const uint8_t data[8])
@@ -283,7 +283,8 @@ static void CAN_HandleFrame(FDCAN_HandleTypeDef *hfdcan,
 
     id = rx->Identifier;
 
-   if (id == ((bus == CAN_BUS_1) ? DM_CAN1_FEEDBACK_ID : DM_CAN2_FEEDBACK_ID))
+    uint32_t fb_id = (bus == CAN_BUS_1) ? DM_CAN1_FEEDBACK_ID :(bus == CAN_BUS_2) ? DM_CAN2_FEEDBACK_ID :DM_CAN3_FEEDBACK_ID;
+    if (id == fb_id)
     {
     uint8_t motor_id = data[0] & 0x0FU;
     if (motor_id >= DM_MOTOR_ID_MAX) {

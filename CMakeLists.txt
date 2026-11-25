@@ -54,18 +54,16 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
         ${USER_C_SOURCE_FILES}
         ${USER_CPP_SOURCE_FILES}
-        MYSELF/commuication/bmi088.h
-        MYSELF/commuication/vqf.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/
-    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/bsp/
-    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/commuication/
-    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/motor/
-    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/music/
+    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Basic/bsp/
+    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Basic/communication/
+    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Drive/motor/
+    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Drive/music/
 )
 
 # Add project symbols (macros)
