@@ -1,6 +1,5 @@
 #include "MY_fdcan.h"
-#include "vesc_dri.h"
-#include <stddef.h>
+
 
 DJI_Feedback_t dji3508_fb[3][4];
 DJI_Feedback_t dji6020_fb[3][4];
@@ -219,10 +218,7 @@ void MY_fdcan_init(void)
     MY_fdcan_start_one(&hfdcan3, FDCAN3_IT0_IRQn);
 }
 
-void MY_fdcan_send(FDCAN_HandleTypeDef *hfdcan,
-                   uint8_t mydata1, uint8_t mydata2, uint8_t mydata3, uint8_t mydata4,
-                   uint8_t mydata5, uint8_t mydata6, uint8_t mydata7, uint8_t mydata8,
-                   uint32_t myid)
+void MY_fdcan_send(FDCAN_HandleTypeDef *hfdcan,uint8_t data_out[8],uint32_t myid)
 {
     FDCAN_TxHeaderTypeDef tx = {0};
     uint8_t data[8];
@@ -232,14 +228,7 @@ void MY_fdcan_send(FDCAN_HandleTypeDef *hfdcan,
         return;
     }
 
-    data[0] = mydata1;
-    data[1] = mydata2;
-    data[2] = mydata3;
-    data[3] = mydata4;
-    data[4] = mydata5;
-    data[5] = mydata6;
-    data[6] = mydata7;
-    data[7] = mydata8;
+    memcpy(data,data_out,8);
 
     tx.Identifier         = myid;
     tx.IdType             = FDCAN_STANDARD_ID;

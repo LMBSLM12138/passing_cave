@@ -1,10 +1,8 @@
 #ifndef __SBUS_H
 #define __SBUS_H
 
-#include "main.h"
-#include "dma.h"
-#include "usart.h"
-#include "gpio.h"
+
+#include "Define.h"
 
 #define RC_PACKET_SIZE      7U
 #define SBUS_RX_BUF_NUM     50U

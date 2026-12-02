@@ -1,9 +1,7 @@
 #ifndef __CIRCULAR_BUFFER_H
 #define __CIRCULAR_BUFFER_H
 
-#include <stdint.h>
-#include <stdbool.h>
-#include <string.h>
+#include "Define.h"
 
 /* ========================== 配置参数 ========================== */
 #define RB_BSP_BUFFER_SIZE      256     /* 环形缓冲区总容量（字节），必须是2的幂次 */

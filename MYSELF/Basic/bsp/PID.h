@@ -2,7 +2,8 @@
 #define __PID_H    
 
 
-#include "main.h"
+#include "Define.h"
+
 
 typedef struct {
 	float Kp;
@@ -11,6 +12,6 @@ typedef struct {
 	float Last_error;
 	float integration;
 }PID;
-
+float PID_Calculation(PID* pid, float ExSpeed, float RealSpeed);
 
 #endif

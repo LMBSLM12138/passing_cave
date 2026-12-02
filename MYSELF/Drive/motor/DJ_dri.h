@@ -1,11 +1,13 @@
 #ifndef __DJ_DRI_H
 #define __DJ_DRI_H    
 
-#include "main.h"
+
 #include "fdcan.h"
 #include "MY_fdcan.h"
 #include "vesc_dri.h"
+#include "Define.h"
 
+//主要是用于3508和6020的电流模式来设置电流(-16384~16384,20A~20A,3A~3A)
 void DJ_set_current(FDCAN_HandleTypeDef *hfdcan,int16_t current_set[4],uint32_t myid);
 //主要用于6020的电压模式来设置电压(-25000~25000)
 void DJ_set_voltage(FDCAN_HandleTypeDef *hfdcan,int16_t voltage_set[4],uint32_t myid);

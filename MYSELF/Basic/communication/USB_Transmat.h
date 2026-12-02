@@ -9,11 +9,8 @@
 
 /* Includes ------------------------------------------------------------------*/
 
-#include "usbd_cdc_if.h"
-#include "stm32h7xx_hal.h"
-#include "sys_timestamp.h"
-#include <string.h>
-#include <stdbool.h>
+#include "Define.h"
+
 
 /* Exported macros -----------------------------------------------------------*/
 

@@ -122,8 +122,6 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 					sbus_parse_stream(sbus_rx_buf, Size);
 			}
 
-			(void)HAL_UARTEx_ReceiveToIdle_DMA(huart,
-																				 sbus_rx_buf,
-																				 SBUS_RX_BUF_NUM);
+			(void)HAL_UARTEx_ReceiveToIdle_DMA(huart,sbus_rx_buf, SBUS_RX_BUF_NUM);
 	}
 }

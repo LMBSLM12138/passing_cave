@@ -1,6 +1,7 @@
 #ifndef __VESC_DRI_H
 #define __VESC_DRI_H
 
+#include "Define.h"
 #include "fdcan.h"
 
 #define VESC_ID_MAX  8U

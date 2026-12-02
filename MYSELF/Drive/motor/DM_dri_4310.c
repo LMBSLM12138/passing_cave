@@ -3,9 +3,8 @@
 
 void DM_dri_enable(FDCAN_HandleTypeDef *hfdcan, uint32_t myid)
 {
-    MY_fdcan_send(hfdcan,
-                  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFC,
-                  myid);
+    uint8_t data[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFC,};
+    MY_fdcan_send(hfdcan,data,myid);
 }
 
 /**
@@ -28,10 +27,7 @@ void DM_dri_po_and_sp(FDCAN_HandleTypeDef *hfdcan,
     /* D[4]-D[7]: 速度 v_des，小端 float。 */
     memcpy(&data_out[4], &vel_rads, 4);
 
-    MY_fdcan_send(hfdcan,
-                  data_out[0], data_out[1], data_out[2], data_out[3],
-                  data_out[4], data_out[5], data_out[6], data_out[7],
-                  myid);
+    MY_fdcan_send(hfdcan,data_out,myid);
 }
 
 //归一化函数
@@ -61,8 +57,5 @@ void DM_dri_MIT_MODE(FDCAN_HandleTypeDef *hfdcan,float pos, float vel, float kp,
     data_out[6] = (uint8_t)(((d & 0x0F) << 4) | (t >> 8));  /* Kd[3:0] | T[11:8]  */
     data_out[7] = (uint8_t)(t & 0xFF);                      /* T[7:0]             */
 
-    MY_fdcan_send(hfdcan,
-                  data_out[0], data_out[1], data_out[2], data_out[3],
-                  data_out[4], data_out[5], data_out[6], data_out[7],
-                  myid);
+    MY_fdcan_send(hfdcan,data_out,myid);
 }

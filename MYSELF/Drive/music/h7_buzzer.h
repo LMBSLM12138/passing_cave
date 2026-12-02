@@ -1,8 +1,8 @@
 #ifndef H7_BUZZER_H
 #define H7_BUZZER_H
 
-#include "stm32h7xx_hal.h"
-#include <stdint.h>
+#include "Define.h"
+
 
 
 #ifdef __cplusplus

@@ -1,7 +1,7 @@
 #ifndef __VOFA_UART_H
 #define __VOFA_UART_H
 
-#include "main.h"
+#include "Define.h"
 
 // 发送函数：传入PID三个值
 void VOFA_SendPID(float target, float real, float pid_out, float current, float error);

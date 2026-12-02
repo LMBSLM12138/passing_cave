@@ -28,7 +28,8 @@
 #ifndef __RMCS_IMU_EKF_H__
 #define __RMCS_IMU_EKF_H__
 
-#include <stdint.h>
+#include "Define.h"
+
 
 #ifdef __cplusplus
 extern "C" {

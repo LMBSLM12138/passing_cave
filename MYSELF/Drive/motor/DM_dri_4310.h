@@ -1,10 +1,11 @@
 #ifndef __DM_DRI_4310_H
 #define __DM_DRI_4310_H
 
-#include <stdint.h>
+
+#include "Define.h"
 #include "fdcan.h"
 #include "MY_fdcan.h"
-#include <string.h>
+
 
 //MIT控制模式下的量程
 #define P_MAX   12.5f   /* 位置量程 ±P_MAX  rad    */
@@ -21,4 +22,5 @@ void DM_dri_po_and_sp(FDCAN_HandleTypeDef *hfdcan,
                       float vel_rads,
                       uint32_t myid);
 void DM_dri_MIT_MODE(FDCAN_HandleTypeDef *hfdcan,float pos, float vel, float kp, float kd, float torque, uint32_t myid);
+
 #endif

@@ -32,7 +32,12 @@ message("Build type: " ${CMAKE_BUILD_TYPE})
 enable_language(C ASM)
 
 # Create an executable object type
-add_executable(${CMAKE_PROJECT_NAME})
+add_executable(${CMAKE_PROJECT_NAME}
+    MYSELF/Control/Chassis/Chassis.h
+    MYSELF/Control/Holder/Holder.h
+    MYSELF/Control/Shoot/Shoot.h
+    MYSELF/Logic_Operation/Remote_Logic.h
+    MYSELF/Define.h)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
@@ -64,6 +69,9 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Basic/communication/
     ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Drive/motor/
     ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Drive/music/
+    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Control/Chassis/
+    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Control/Holder/
+    ${CMAKE_CURRENT_SOURCE_DIR}/MYSELF/Control/Shoot/
 )
 
 # Add project symbols (macros)

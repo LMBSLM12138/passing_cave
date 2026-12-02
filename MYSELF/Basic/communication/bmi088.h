@@ -19,13 +19,10 @@
 #ifndef __BMI088_H__
 #define __BMI088_H__
 
-#include "main.h"
-#include "spi.h"
-#include "tim.h"
-#include "stm32h7xx_hal_spi.h"
 #include "vqf.h"
+#include "Define.h"
 
-#include <stdint.h>
+
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,7 +30,6 @@ extern "C" {
 
 #define BMI088_ACCEL_RANGE_G   6.0f
 #define BMI088_GYRO_RANGE_DPS  2000.0f
-#define BMI088_HEATING_STATE 0 //温控状态开关，0=关闭，1=开启
 
 /* -------------------------------------------------------------------------- */
 /* 对外数据(全局数组, 直接读取)                                                */

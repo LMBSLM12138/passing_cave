@@ -1,8 +1,10 @@
 #ifndef __MY_FDCAN_H
 #define __MY_FDCAN_H
 
-#include <stdint.h>
+#include "Define.h"
 #include "fdcan.h"
+#include "vesc_dri.h"
+
 
 /* DM feedback CAN IDs. */
 #define DM_CAN1_FEEDBACK_ID  0x001U
@@ -61,10 +63,7 @@ extern DM_Feedback_t dm_fb[3][DM_MOTOR_ID_MAX];
 
 void MY_fdcan_init(void);
 
-void MY_fdcan_send(FDCAN_HandleTypeDef *hfdcan,
-                   uint8_t mydata1, uint8_t mydata2, uint8_t mydata3, uint8_t mydata4,
-                   uint8_t mydata5, uint8_t mydata6, uint8_t mydata7, uint8_t mydata8,
-                   uint32_t myid);
+void MY_fdcan_send(FDCAN_HandleTypeDef *hfdcan,uint8_t data_out[8],uint32_t myid);
 
 void DM_Feedback_RxCallback(FDCAN_HandleTypeDef *hfdcan,
                             const DM_Feedback_t *feedback);

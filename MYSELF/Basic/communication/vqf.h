@@ -17,7 +17,8 @@
 #ifndef VQF_H
 #define VQF_H
 
-#include <stdint.h>
+#include "Define.h"
+
 
 #ifdef __cplusplus
 extern "C" {
